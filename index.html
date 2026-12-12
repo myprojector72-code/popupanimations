@@ -1,0 +1,1247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Designer | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --primary: #FF0000;
+    --bg: #080808;
+    --secondary: #111111;
+    --card: #181818;
+    --white: #ffffff;
+    --gray: #999999;
+    --border: rgba(255,255,255,.1);
+    --glow: 0 0 25px rgba(255,0,0,.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading small {
+    color: var(--primary);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 4vw, 40px);
+    margin-top: 12px;
+}
+
+.section-heading h2 span {
+    color: var(--primary);
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 15px;
+    left: 5%;
+    width: 90%;
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(18,18,18,.8);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ddd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    background: var(--primary);
+    padding: 10px 18px;
+    border-radius: 5px;
+    color: white !important;
+}
+
+.hamburger {
+    display: none;
+    color: white;
+    font-size: 23px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    padding: 150px 8% 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-label {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(37px, 5.5vw, 68px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+    text-shadow: var(--glow);
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 24px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow);
+}
+
+.hero-art {
+    width: 390px;
+    height: 390px;
+    flex-shrink: 0;
+    background: linear-gradient(145deg,#252525,#0a0a0a);
+    border: 2px solid var(--primary);
+    border-radius: 35px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(255,0,0,.15);
+}
+
+.hero-art i {
+    font-size: 135px;
+    color: var(--primary);
+    filter: drop-shadow(0 0 25px rgba(255,0,0,.5));
+    animation: floating 3s infinite ease-in-out;
+}
+
+.hero-art::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255,0,0,.4);
+    border-radius: 50%;
+}
+
+@keyframes floating {
+    50% { transform: translateY(-18px); }
+}
+
+/* SERVICES */
+
+.services {
+    background: var(--secondary);
+    position: relative;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 22px;
+    text-align: center;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,0,0,.08);
+    border-radius: 50%;
+    top: -80px;
+    right: -80px;
+    transition: .4s;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+}
+
+.service-card:hover::before {
+    transform: scale(2);
+}
+
+.service-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,0,0,.1);
+    border: 1px solid rgba(255,0,0,.4);
+    border-radius: 20px;
+    color: var(--primary);
+    font-size: 36px;
+    transition: .4s;
+    position: relative;
+}
+
+.service-card:hover .service-icon {
+    transform: rotate(-8deg) scale(1.12);
+    background: var(--primary);
+    color: white;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.service-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--gray);
+    min-height: 90px;
+    position: relative;
+}
+
+.service-link {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+    position: relative;
+}
+
+.service-link i {
+    margin-left: 5px;
+    transition: .3s;
+}
+
+.service-link:hover i {
+    transform: translateX(5px);
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--bg);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: var(--gray);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.stat-card {
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-7px);
+}
+
+.stat-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 8px;
+}
+
+/* YOUTUBE VIDEOS */
+
+.videos {
+    background: var(--secondary);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.video-card:hover {
+    transform: translateY(-9px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+}
+
+.video-thumb {
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.video-card:hover img {
+    transform: scale(1.08);
+}
+
+.video-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    color: white;
+    text-shadow: 0 0 15px black;
+}
+
+.video-info {
+    padding: 20px;
+}
+
+.video-info h3 {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.video-info p {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 12px;
+}
+
+.loading {
+    color: var(--gray);
+    text-align: center;
+    grid-column: 1/-1;
+    padding: 30px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--bg);
+}
+
+.contact-container {
+    max-width: 700px;
+    margin: auto;
+    background: var(--card);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    background: #0b0b0b;
+    border: 1px solid #333;
+    color: white;
+    padding: 14px;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+}
+
+.form-group select option {
+    background: #111;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact button {
+    width: 100%;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+}
+
+#formMessage {
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    padding: 40px 8%;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.footer-logo span {
+    color: var(--primary);
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #333;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.social-icons a:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+footer p {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-art {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media(max-width:900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 750px;
+    }
+
+    .hero p {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: #151515;
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        padding: 25px 18px;
+    }
+}
+
+@media(max-width:400px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .hero-art {
+        width: 240px;
+        height: 240px;
+    }
+
+    .hero-art i {
+        font-size: 90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <a href="#home" class="logo">CREATIVE<span> STUDIO.</span></a>
+
+    <button class="hamburger" id="hamburger"
+        aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#contact" class="nav-btn">Contact Me</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="hero-label">
+            CREATIVE DESIGNER & DIGITAL ARTIST
+        </div>
+
+        <h1>
+            TURNING IDEAS INTO
+            <span>CREATIVE</span> REALITY.
+        </h1>
+
+        <p>
+            Welcome to my creative world! I provide professional
+            animation, vector tracing, graphic designing and
+            customized mug printing services. Creative ideas
+            transformed into stunning visual experiences.
+        </p>
+
+        <div class="buttons">
+            <a href="#services" class="btn btn-primary">
+                Explore Services <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Let's Work Together
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-art reveal">
+        <i class="fas fa-pen-nib"></i>
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <div class="section-heading reveal">
+        <small>WHAT I OFFER</small>
+        <h2>MY <span>SERVICES</span></h2>
+    </div>
+
+    <div class="services-grid">
+
+        <!-- ANIMATION -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">
+                <i class="fas fa-film"></i>
+            </div>
+
+            <h3>Animation</h3>
+
+            <p>
+                Creative 2D animations, animated illustrations,
+                motion graphics and engaging visual storytelling
+                that bring your ideas to life.
+            </p>
+
+            <a href="#contact" class="service-link">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- VECTOR TRACING -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">
+                <i class="fas fa-bezier-curve"></i>
+            </div>
+
+            <h3>Vector Tracing Art</h3>
+
+            <p>
+                High-quality image and logo vectorization,
+                detailed line art and professional scalable
+                vector artwork with precise details.
+            </p>
+
+            <a href="#contact" class="service-link">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- GRAPHIC DESIGNING -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">
+                <i class="fas fa-pen-ruler"></i>
+            </div>
+
+            <h3>Graphic Designing</h3>
+
+            <p>
+                Professional logo design, branding, social media
+                posts, flyers, posters, brochures, banners and
+                creative marketing materials.
+            </p>
+
+            <a href="#contact" class="service-link">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- MUG PRINTING -->
+
+        <div class="service-card reveal">
+
+            <div class="service-icon">
+                <i class="fas fa-mug-hot"></i>
+            </div>
+
+            <h3>Mug Printing</h3>
+
+            <p>
+                Customized mug designs, personalized gifts,
+                creative typography and beautiful printed
+                artwork for memorable occasions.
+            </p>
+
+            <a href="#contact" class="service-link">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-heading reveal">
+        <small>GET TO KNOW ME</small>
+        <h2>ABOUT <span>ME</span></h2>
+    </div>
+
+    <div class="about-content reveal">
+
+        <p>
+            I am a passionate Creative Designer and Digital Artist
+            dedicated to transforming ideas into beautiful,
+            professional and impactful designs. From animation
+            and vector tracing to graphic design and personalized
+            mug printing, I focus on creativity, quality and
+            attention to detail in every project.
+        </p>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3 id="subscribers">10K+</h3>
+                <p>Subscribers</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="videoCount">150+</h3>
+                <p>Total Videos</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="views">500K+</h3>
+                <p>Total Views</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- YOUTUBE VIDEOS -->
+
+<section class="videos" id="videos">
+
+    <div class="section-heading reveal">
+        <small>WATCH MY CREATIVE WORK</small>
+        <h2>LATEST <span>VIDEOS</span></h2>
+    </div>
+
+    <div class="video-grid" id="videoGrid">
+
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            Loading latest videos...
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-heading reveal">
+        <small>HAVE A PROJECT IN MIND?</small>
+        <h2>LET'S <span>CONNECT</span></h2>
+    </div>
+
+    <div class="contact-container reveal">
+
+        <form id="contactForm">
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Your Service</label>
+
+                <select id="service" required>
+                    <option value="">Choose a service</option>
+                    <option>Animation</option>
+                    <option>Vector Tracing Art</option>
+                    <option>Graphic Designing</option>
+                    <option>Mug Printing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Project Details</label>
+                <textarea id="message"
+                    placeholder="Tell me about your project..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Send Inquiry <i class="fas fa-paper-plane"></i>
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        CREATIVE<span> STUDIO.</span>
+    </div>
+
+    <div class="social-icons">
+
+        <a href="https://www.youtube.com/" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="https://www.instagram.com/" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.facebook.com/" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.behance.net/" aria-label="Behance">
+            <i class="fab fa-behance"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+
+    </div>
+
+    <p>
+        © <span id="year"></span> Creative Studio.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+/* CONFIGURATION */
+
+const CONFIG = {
+    youtubeChannelId: "YOUR_YOUTUBE_CHANNEL_ID",
+    subscribers: "10K+",
+    videos: "150+",
+    views: "500K+",
+    email: "your-email@example.com"
+};
+
+
+/* MOBILE MENU */
+
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+
+hamburger.addEventListener("click", () => {
+
+    const open = navLinks.classList.toggle("show");
+
+    hamburger.setAttribute("aria-expanded", open);
+
+    hamburger.innerHTML = open
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("show");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+
+    });
+
+});
+
+
+/* YOUTUBE RSS FEED */
+
+async function loadYouTubeVideos() {
+
+    const grid = document.getElementById("videoGrid");
+
+    if (!CONFIG.youtubeChannelId ||
+        CONFIG.youtubeChannelId === "YOUR_YOUTUBE_CHANNEL_ID") {
+
+        grid.innerHTML = `
+            <div class="loading">
+                Add your YouTube Channel ID in the CONFIG section.
+            </div>`;
+        return;
+    }
+
+    const rss =
+        "https://www.youtube.com/feeds/videos.xml?channel_id=" +
+        encodeURIComponent(CONFIG.youtubeChannelId);
+
+    const api =
+        "https://api.rss2json.com/v1/api.json?rss_url=" +
+        encodeURIComponent(rss);
+
+    try {
+
+        const response = await fetch(api);
+
+        if (!response.ok) throw new Error("Feed unavailable");
+
+        const data = await response.json();
+
+        if (data.status !== "ok" || !data.items?.length) {
+            throw new Error("No videos available");
+        }
+
+        grid.innerHTML = "";
+
+        data.items.slice(0, 3).forEach(video => {
+
+            // Extract video ID from YouTube RSS GUID.
+            const videoId = video.guid.split(":").pop();
+
+            const card = document.createElement("div");
+            card.className = "video-card";
+
+            const thumb = document.createElement("div");
+            thumb.className = "video-thumb";
+
+            const img = document.createElement("img");
+            img.src = video.thumbnail ||
+                `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+            img.alt = video.title;
+            img.loading = "lazy";
+
+            const play = document.createElement("div");
+            play.className = "video-play";
+            play.innerHTML = '<i class="fas fa-circle-play"></i>';
+
+            thumb.append(img, play);
+
+            const info = document.createElement("div");
+            info.className = "video-info";
+
+            const title = document.createElement("h3");
+            title.textContent = video.title;
+
+            const date = document.createElement("p");
+            date.textContent = new Date(
+                video.pubDate
+            ).toLocaleDateString();
+
+            info.append(title, date);
+            card.append(thumb, info);
+
+            card.addEventListener("click", () => {
+
+                window.open(
+                    "https://www.youtube.com/watch?v=" +
+                    encodeURIComponent(videoId),
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+
+            });
+
+            grid.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        grid.innerHTML = `
+            <div class="loading">
+                Unable to load videos. Please try again later.
+            </div>`;
+
+    }
+
+}
+
+
+/* CHANNEL STATISTICS */
+
+document.getElementById("subscribers").textContent =
+    CONFIG.subscribers;
+
+document.getElementById("videoCount").textContent =
+    CONFIG.videos;
+
+document.getElementById("views").textContent =
+    CONFIG.views;
+
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value.trim();
+
+    const formMessage = document.getElementById("formMessage");
+
+    if (!name || !email || !service || !message) {
+        formMessage.textContent = "Please complete all fields.";
+        return;
+    }
+
+    const subject = encodeURIComponent(
+        "New " + service + " Inquiry"
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nService: " + service +
+        "\nProject Details: " + message
+    );
+
+    formMessage.textContent = "Opening your email application...";
+
+    window.location.href =
+        "mailto:" + CONFIG.email +
+        "?subject=" + subject +
+        "&body=" + body;
+
+});
+
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* INITIALIZE */
+
+loadYouTubeVideos();
+
+</script>
+
+</body>
+</html>
